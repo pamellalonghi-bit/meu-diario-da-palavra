@@ -1,0 +1,738 @@
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#66734f">
+<meta name="description" content="Meu Diário da Palavra — Bíblia no meu dia a dia">
+<title>Meu Diário da Palavra</title>
+
+<style>
+:root{
+ --olive:#66734f;
+ --olive-dark:#4f5c3d;
+ --olive-pale:#e9eddf;
+ --beige:#f3f0e6;
+ --paper:#fffdf8;
+ --ink:#37392f;
+ --muted:#858575;
+ --line:#e6e1d5;
+ --rose:#d9a0a0;
+ --blue:#8da9d5;
+ --green:#9eae88;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--beige);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.app{max-width:760px;margin:auto;min-height:100vh;padding-bottom:88px}
+.top{padding:26px 20px 18px;text-align:center}
+.sprout{font-size:25px;color:var(--olive)}
+h1{font-size:25px;color:var(--olive-dark);margin:6px 0 3px;font-weight:normal}
+.subtitle{font:12px Arial,sans-serif;letter-spacing:1.5px;color:var(--muted)}
+.content{padding:0 15px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:13px;box-shadow:0 3px 14px #514b3510}
+.eyebrow{font:11px Arial,sans-serif;letter-spacing:1px;color:var(--muted);text-transform:uppercase}
+.h2{font-size:22px;color:var(--olive-dark);font-weight:normal;margin:6px 0 14px}
+.h3{font-size:17px;color:var(--olive-dark);font-weight:normal;margin:0 0 9px}
+.muted{font:13px Arial,sans-serif;color:var(--muted);line-height:1.5}
+.btn{border:0;border-radius:12px;background:var(--olive);color:white;padding:12px 16px;font:14px Arial,sans-serif}
+.btn.secondary{background:var(--olive-pale);color:var(--olive-dark)}
+.btn.small{padding:8px 11px;font-size:12px}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.spread{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.field{display:block;width:100%;border:1px solid var(--line);border-radius:11px;background:#fff;padding:11px;color:var(--ink);font:14px Arial,sans-serif}
+.field:focus{outline:2px solid #aab795}
+.label{display:block;font:12px Arial,sans-serif;color:var(--olive-dark);margin:13px 0 6px}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:#fffdf8;border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5;padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom));gap:2px}
+.tabs button{flex:1;max-width:160px;border:0;background:transparent;color:var(--muted);font:11px Arial,sans-serif;padding:7px 2px;border-radius:10px}
+.tabs button.active{background:var(--olive-pale);color:var(--olive-dark)}
+.tabs .ico{display:block;font-size:18px;margin-bottom:3px}
+.page{display:none}
+.page.active{display:block}
+.last{background:#f1f0e5;border-radius:14px;padding:15px;margin:14px 0}
+.note-entry{border:1px solid var(--line);border-radius:12px;padding:11px;margin:9px 0;background:#fff}
+.note-entry textarea{width:100%;min-height:64px;border:0;resize:vertical;outline:none;font:14px Arial,sans-serif;background:transparent;color:var(--ink)}
+.note-entry .delete{border:0;background:transparent;color:#9b7770;font:12px Arial,sans-serif}
+.section{margin:17px 0}
+.empty{font:13px Arial,sans-serif;color:#aaa28f;padding:8px 0}
+.notice{background:#f8f3e6;border:1px solid #e8ddc2;border-radius:12px;padding:12px;font:12px Arial,sans-serif;color:#766b52;line-height:1.5}
+.smalltext{font:11px Arial,sans-serif;color:var(--muted)}
+.method-copy{white-space:pre-wrap;line-height:1.75;color:var(--ink);font-size:15px;overflow-wrap:anywhere}
+.bible-tools{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.verse-list{margin-top:15px}
+.verse{display:flex;gap:10px;padding:11px 9px;border-bottom:1px solid var(--line);border-radius:8px;line-height:1.75;font-size:16px}
+.verse-number{flex:0 0 25px;color:var(--olive);font:bold 12px Arial,sans-serif;padding-top:4px}
+.verse-text{flex:1;user-select:text;-webkit-user-select:text}
+.verse-highlight-rose{background:#f8dede;border-radius:3px;box-shadow:0 0 0 1px #f8dede}
+.verse-highlight-blue{background:#dce7f8;border-radius:3px;box-shadow:0 0 0 1px #dce7f8}
+.verse-highlight-green{background:#e1ead8;border-radius:3px;box-shadow:0 0 0 1px #e1ead8}
+.legacy-rose{background:#f8e9e8}
+.legacy-gold{background:#e8eef9}
+.legacy-sage{background:#edf1e7}
+.color-legend{display:flex;flex-wrap:wrap;gap:13px;align-items:center;background:#f7f5ed;border-radius:12px;padding:11px;margin:14px 0;font:12px Arial,sans-serif;color:#5e5c50}
+.legend-item{display:flex;align-items:center;gap:5px}
+.legend-heart{font-size:17px}
+.selection-tools{display:none;position:sticky;top:8px;z-index:4;background:#fffdf8;border:1px solid var(--line);border-radius:13px;padding:12px;margin:12px 0;box-shadow:0 3px 12px #514b3518}
+.selection-tools.visible{display:block}
+.selection-tools p{margin:0 0 9px;font:12px Arial,sans-serif;color:var(--muted)}
+.color-choice{border:1px solid var(--line);background:white;border-radius:10px;padding:9px 11px;font:12px Arial,sans-serif;color:var(--ink)}
+.color-choice:active{transform:scale(.97)}
+.status-line{margin-top:9px;font:12px Arial,sans-serif;color:var(--olive-dark);line-height:1.5}
+@media(min-width:650px){.content{padding:0 24px}.top{padding-top:35px}}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header class="top">
+ <div class="sprout">❧</div>
+ <h1>Meu Diário da Palavra</h1>
+ <div class="subtitle">BÍBLIA NO MEU DIA A DIA</div>
+</header>
+
+<main class="content">
+
+<section id="home" class="page active">
+ <div class="panel">
+  <div class="eyebrow">Seu encontro com a Palavra</div>
+  <div class="h2">Bem-vinda ao seu diário</div>
+  <p class="muted">Um espaço tranquilo para ler, destacar e registrar o que a Palavra desperta em você.</p>
+  <div class="last">
+   <div class="eyebrow">Última leitura</div>
+   <div id="lastRead" class="h3" style="margin-top:6px">Gênesis 1</div>
+   <p class="muted" id="lastHint">Sua posição será salva neste aparelho.</p>
+   <button class="btn" onclick="continueReading()">Continuar leitura →</button>
+  </div>
+  <button class="btn secondary" onclick="showPage('bible')">Escolher livro e capítulo</button>
+ </div>
+ <div class="panel">
+  <div class="h3">Como funciona</div>
+  <p class="muted">Leia a passagem, selecione os trechos importantes, classifique-os pelas cores e registre suas descobertas no estudo.</p>
+ </div>
+ <div class="notice">Privacidade: suas marcações e anotações ficam armazenadas localmente neste navegador/aparelho.</div>
+</section>
+
+<section id="bible" class="page">
+ <div class="panel">
+  <div class="eyebrow">Bíblia Sagrada Ave-Maria</div>
+  <div class="h2">Sua leitura</div>
+
+  <div id="importArea" class="notice">
+   <strong>Primeiro acesso à Bíblia:</strong> selecione o arquivo <strong>bibliaAveMaria.json</strong> que está na pasta do diário. Depois disso, a Bíblia ficará salva neste navegador para as próximas aberturas.
+   <div class="bible-tools">
+    <input id="bibleFile" type="file" accept=".json,application/json" class="field">
+    <button class="btn small" onclick="importBible()">Carregar Bíblia Ave-Maria</button>
+   </div>
+   <div id="importStatus" class="status-line">Aguardando o arquivo da Bíblia.</div>
+  </div>
+
+  <label class="label" for="book">Livro</label>
+  <select id="book" class="field" onchange="bookChanged()"></select>
+
+  <label class="label" for="chapter">Capítulo</label>
+  <select id="chapter" class="field" onchange="chapterChanged()"></select>
+
+  <div class="spread" style="margin-top:17px">
+   <div class="h3" id="readingTitle">Gênesis 1</div>
+   <span class="smalltext">Bíblia Sagrada Ave-Maria</span>
+  </div>
+
+  <div id="bibleStatus" class="notice" style="margin-top:10px">Carregue o arquivo bibliaAveMaria.json para começar a leitura.</div>
+
+  <div class="color-legend">
+   <div class="legend-item"><span class="legend-heart">🩷</span> Ordem</div>
+   <div class="legend-item"><span class="legend-heart">💙</span> Princípio eterno</div>
+   <div class="legend-item"><span class="legend-heart">💚</span> Promessa</div>
+  </div>
+
+  <div id="selectionTools" class="selection-tools">
+   <p>Trecho selecionado. Escolha a classificação:</p>
+   <div class="row">
+    <button type="button" class="color-choice" onmousedown="preserveSelection(event)" onclick="applyHighlight('rose')">🩷 Ordem</button>
+    <button type="button" class="color-choice" onmousedown="preserveSelection(event)" onclick="applyHighlight('blue')">💙 Princípio eterno</button>
+    <button type="button" class="color-choice" onmousedown="preserveSelection(event)" onclick="applyHighlight('green')">💚 Promessa</button>
+    <button type="button" class="color-choice" onmousedown="preserveSelection(event)" onclick="removeHighlight()">Limpar trecho</button>
+   </div>
+  </div>
+
+  <div id="verseList" class="verse-list"></div>
+  <p class="smalltext" style="margin-top:14px">Selecione uma palavra ou trecho de um versículo e escolha um dos corações para classificá-lo. Você pode usar classificações diferentes no mesmo versículo.</p>
+ </div>
+</section>
+
+<section id="study" class="page">
+ <div class="panel">
+  <div class="eyebrow">Registro pessoal</div>
+  <div class="h2">Meu estudo</div>
+  <p class="muted" id="studyRef">Gênesis 1</p>
+
+  <div class="section">
+   <div class="spread"><div class="h3">Ordens</div><button class="btn secondary small" onclick="addEntry('orders')">+ Adicionar</button></div>
+   <div id="orders"></div>
+  </div>
+  <div class="section">
+   <div class="spread"><div class="h3">Promessas</div><button class="btn secondary small" onclick="addEntry('promises')">+ Adicionar</button></div>
+   <div id="promises"></div>
+  </div>
+  <div class="section">
+   <div class="spread"><div class="h3">Princípios Eternos</div><button class="btn secondary small" onclick="addEntry('principles')">+ Adicionar</button></div>
+   <div id="principles"></div>
+  </div>
+  <div class="section">
+   <div class="h3">O que Deus me fala</div>
+   <textarea id="godSpeaks" class="field" rows="4" placeholder="Escreva sua reflexão..."></textarea>
+  </div>
+  <div class="section">
+   <div class="h3">Qual a minha resposta</div>
+   <textarea id="myAnswer" class="field" rows="4" placeholder="Registre sua resposta..."></textarea>
+  </div>
+  <div class="smalltext" id="saveStatus">Salvamento automático neste aparelho.</div>
+ </div>
+</section>
+
+<section id="method" class="page">
+ <div class="panel">
+  <div class="eyebrow">Bíblia no meu dia a dia</div>
+  <div class="h2">Como usar o método</div>
+  <div id="methodText" class="method-copy">Estamos juntos, como os jovens dizem “tamo junto”. Muita gente foi atingida, transformada, tiveram vida nova, através do método A Bíblia no meu dia a dia. O que eu posso dizer a você que nasceu do coração de Deus? Eu fui a um encontro de fim de semana de Cristo Rei, e no caminho, Deus me deu a inspiração de que eu fizesse com aqueles jovens, os quais eu passei dois anos inteiros, uma formação intensiva.
+
+Fazer a eles o desafio: quem quer deixar sua casa, seus estudos, seu namoro, seu trabalho e vir comigo, para vivermos em comunidade, para evangelizar. Mas é interessante que na mesma ocasião eu ia preparado. Eu ia preparar para eles, ia mostrar para eles, um método de ler a Bíblia. Porque a palavra de Deus é essencial na nossa vida. *A Bíblia no meu dia a dia.*
+
+Só mais tarde que eu fui perceber que para eles poderem vir, e viver em comunidade e entregar toda a vida a Deus era preciso que a palavra de Deus regesse a vida deles. Então, naquele dia, eu apresentei. Não era um livro ainda, muito menos um programa de televisão. Simplesmente com cartazes eu fui explicando a eles como ler a Bíblia e como fazer um diário do espírito. Foi assim que nasceu o primeiro “A Bíblia” foi escrita para você, porque, realmente a Bíblia foi escrita para você.
+
+E se chamou “ A Bíblia no meu dia a dia ”, porque Deus quer que a palavra dele esteja arraigada no nosso coração. Eu vou seguir com você aqui esse meu muito querido livro, que foi traduzido até em coreano. E a minha alegria foi ao auge, porque, meu Deus do céu, até do outro lado do mundo estão fazendo o método “ A Bíblia no meu dia a dia ”.
+
+O estudo da Bíblia é para todos, sem exceção. Até para pessoas de idade. Até para crianças que mal aprenderam a ler e a escrever. É para eles também. Para fazer um bom estudo da Bíblia você vai precisar de uma base de 40 minutos. Pegue um caderno, uma caderneta, um computador, um ipad, e faça a sua parte.
+
+Primeiramente, leia a Bíblia todos os dias – e todos os dias quer dizer todos os dias -, assim como a gente precisa comer, é preciso ler a Bíblia todos dias sem falta. Logo logo você vai perceber que assim como você não fica sem banho, não vai ficar sem Bíblia. Será uma necessidade que se criou em você
+
+Segundo, tenha uma hora marcada para a leitura, porque se você deixa para ler a qualquer hora o tempo passa, as ocupações tomam conta de você e você não lê. Então tenha uma hora marcada para ler a Bíblia todos os dias.
+
+Marque o tempo de duração. 40 minutos é o ideal, mas é melhor 10 minutos bem feitos, do que você gastar uma hora e depois acabar não sendo fiel. Então, marque o tempo.
+
+Escolha um bom lugar, porque a vida de hoje é muito agitada. Pode ser o seu quarto, seu lugar de estudo, pode ser debaixo de uma árvore. Você sabe qual é um bom lugar para você fazer o seu estudo bíblico.
+
+Faça tudo em um ambiente de oração, porque é algo espiritual, algo que você irá fazer para crescer na graça de Deus, para conhecer mais e mais o pai e o Espírito Santo.
+
+Como fazer o diário espiritual? Use o meio de anotação que você escolher, caderno, agenda, computador, etc. Reserve sempre uma folha nova, não faz mal perder um pouco de papel. Coloque a data. A seguir, desenvolva, à sua maneira, o seu diário espiritual.
+
+A partir da leitura que você fez colha as promessas de Deus, você pode tomar posse das promessas daquele dia – basta uma.
+
+Colha as ordens de Deus, os mandamentos de Deus, são leis, preceitos, que é preciso realizar. O mais simples é amai-vos uns aos outros assim como eu vos amei, uma ordem maravilhosa e importante. Colha os princípios eternos que você encontra naquele dia. Porque o reino de Deus se elege por princípios. Assim como este mundo se rege por leis, como as leis da natureza. São princípios que devem ser acatados – como: não julgueis e não sereis julgados.
+
+Agora vem algo muito importante, de tudo aquilo que você leu, de tudo aquilo que você anotou você vai colher: qual é a mensagem de Deus para mim no dia de hoje? Aí você pega aquilo que está usando para tomar nota e escreve. Não pode só ler. A riqueza do método está aí. Quando nós escrevemos aquilo se grava na mente e no coração. Então deixe de preguiça, é tão simples. Pegue e escreva.
+
+E assim como muita gente já testemunhou você vai poder testemunhar também como isso foi útil e como isso fez a diferença na sua vida. A mensagem de Deus para mim hoje. E por fim, como posso aplicar isso na minha vida? Repito, escreva. E termine tudo com oração.</div>
+ </div>
+</section>
+
+</main>
+
+<nav class="tabs">
+ <button class="active" data-page="home" onclick="showPage('home')"><span class="ico">⌂</span>Início</button>
+ <button data-page="bible" onclick="showPage('bible')"><span class="ico">▤</span>Bíblia</button>
+ <button data-page="study" onclick="showPage('study')"><span class="ico">✎</span>Estudo</button>
+ <button data-page="method" onclick="showPage('method')"><span class="ico">☷</span>Método</button>
+</nav>
+
+</div>
+
+<script>
+const books=[
+["Gênesis",50],["Êxodo",40],["Levítico",27],["Números",36],["Deuteronômio",34],
+["Josué",24],["Juízes",21],["Rute",4],["1 Samuel",31],["2 Samuel",24],
+["1 Reis",22],["2 Reis",25],["1 Crônicas",29],["2 Crônicas",36],
+["Esdras",10],["Neemias",13],["Tobias",14],["Judite",16],["Ester",16],
+["1 Macabeus",16],["2 Macabeus",15],["Jó",42],["Salmos",150],["Provérbios",31],
+["Eclesiastes",12],["Cântico dos Cânticos",8],["Sabedoria",19],["Eclesiástico",51],
+["Isaías",66],["Jeremias",52],["Lamentações",5],["Baruc",6],["Ezequiel",48],
+["Daniel",14],["Oseias",14],["Joel",4],["Amós",9],["Abdias",1],["Jonas",4],
+["Miqueias",7],["Naum",3],["Habacuc",3],["Sofonias",3],["Ageu",2],
+["Zacarias",14],["Malaquias",3],["Mateus",28],["Marcos",16],["Lucas",24],
+["João",21],["Atos dos Apóstolos",28],["Romanos",16],["1 Coríntios",16],
+["2 Coríntios",13],["Gálatas",6],["Efésios",6],["Filipenses",4],
+["Colossenses",4],["1 Tessalonicenses",5],["2 Tessalonicenses",3],
+["1 Timóteo",6],["2 Timóteo",4],["Tito",3],["Filêmon",1],
+["Hebreus",13],["Tiago",5],["1 Pedro",5],["2 Pedro",3],
+["1 João",5],["2 João",1],["3 João",1],["Judas",1],["Apocalipse",22]
+];
+
+const $=id=>document.getElementById(id);
+const DB_NAME='MeuDiarioDaPalavraDB';
+const DB_STORE='biblia';
+
+let bibleData=null;
+let bibleBooks={};
+let selectedRange=null;
+
+function readStorage(name,fallback){
+ try{
+  const value=localStorage.getItem(name);
+  return value===null?fallback:JSON.parse(value);
+ }catch(error){return fallback;}
+}
+
+let state={
+ book:localStorage.getItem('mdp_book')||'Gênesis',
+ chapter:Number(localStorage.getItem('mdp_chapter')||1)
+};
+
+let data=readStorage('mdp_data',{});
+let marks=readStorage('mdp_marks',{});
+
+function emptyNotes(){
+ return {orders:[],promises:[],principles:[],godSpeaks:'',myAnswer:''};
+}
+
+function key(b=state.book,c=state.chapter){
+ return `${b}|${c}`;
+}
+
+let currentNotes=data[key()]||emptyNotes();
+
+function persist(){
+ localStorage.setItem('mdp_data',JSON.stringify(data));
+ localStorage.setItem('mdp_book',state.book);
+ localStorage.setItem('mdp_chapter',state.chapter);
+ const status=$('saveStatus');
+ if(status)status.textContent='Salvo automaticamente neste aparelho.';
+}
+
+function updateHome(){
+ $('lastRead').textContent=state.book+' '+state.chapter;
+ $('lastHint').textContent='Sua última leitura está salva neste aparelho.';
+ $('readingTitle').textContent=state.book+' '+state.chapter;
+ $('studyRef').textContent=state.book+' '+state.chapter;
+}
+
+function getBook(){
+ return books.find(b=>b[0]===state.book)||books[0];
+}
+
+function changeReading(){
+ currentNotes=data[key()]||emptyNotes();
+ persist();
+ renderBibleChapter();
+ loadNotes();
+ updateHome();
+}
+
+function bookChanged(){
+ state.book=$('book').value;
+ state.chapter=1;
+ refreshChapter();
+ changeReading();
+}
+
+function chapterChanged(){
+ state.chapter=Number($('chapter').value);
+ changeReading();
+}
+
+function refreshChapter(){
+ const selectedBook=getBook();
+ $('chapter').innerHTML=Array.from({length:selectedBook[1]},(_,i)=>
+  `<option value="${i+1}">Capítulo ${i+1}</option>`
+ ).join('');
+ $('chapter').value=String(state.chapter);
+}
+
+function continueReading(){
+ showPage('bible');
+}
+
+function showPage(p){
+ document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));
+ document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));
+ if(p==='bible')renderBibleChapter();
+ if(p==='study')loadNotes();
+ window.scrollTo(0,0);
+}
+
+function normalizeName(value){
+ let name=String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+ name=name.replace(/^(iii|ii|i)\s+/,(_,roman)=>roman==='iii'?'3 ':roman==='ii'?'2 ':'1 ');
+ name=name.replace(/^sao\s+/,'');
+ name=name.replace(/^([123])sao\s+/,'$1 ');
+ return name.replace(/[^a-z0-9]/g,'');
+}
+
+const bookAliases={
+ 'Mateus':['São Mateus','Mateus'],
+ 'Marcos':['São Marcos','Marcos'],
+ 'Lucas':['São Lucas','Lucas'],
+ 'João':['São João','João'],
+ 'Atos dos Apóstolos':['Atos dos Apóstolos','Atos'],
+ 'Eclesiástico':['Eclesiástico','Sirácida','Siracida'],
+ 'Filêmon':['Filêmon','Filemon','Filémon'],
+ 'Abdias':['Abdias','Obadias'],
+ 'Oseias':['Oseias','Oséias'],
+ '1 Pedro':['1 Pedro','I Pedro','I São Pedro','1 São Pedro','Primeira São Pedro'],
+ '2 Pedro':['2 Pedro','II Pedro','II São Pedro','2 São Pedro','Segunda São Pedro'],
+ '1 João':['1 João','I João','I São João','1 São João','Primeira São João'],
+ '2 João':['2 João','II João','II São João','2 São João','Segunda São João'],
+ '3 João':['3 João','III João','III São João','3 São João','Terceira São João']
+};
+
+function aliasesFor(name){
+ return bookAliases[name]||[name];
+}
+
+function openDB(){
+ return new Promise((resolve,reject)=>{
+  const request=indexedDB.open(DB_NAME,1);
+  request.onupgradeneeded=()=>{
+   const db=request.result;
+   if(!db.objectStoreNames.contains(DB_STORE))db.createObjectStore(DB_STORE);
+  };
+  request.onsuccess=()=>resolve(request.result);
+  request.onerror=()=>reject(request.error);
+ });
+}
+
+async function saveBibleToDB(obj){
+ const db=await openDB();
+ return new Promise((resolve,reject)=>{
+  const transaction=db.transaction(DB_STORE,'readwrite');
+  transaction.objectStore(DB_STORE).put(obj,'aveMaria');
+  transaction.oncomplete=()=>{db.close();resolve();};
+  transaction.onerror=()=>{db.close();reject(transaction.error);};
+ });
+}
+
+async function readBibleFromDB(){
+ const db=await openDB();
+ return new Promise((resolve,reject)=>{
+  const request=db.transaction(DB_STORE,'readonly').objectStore(DB_STORE).get('aveMaria');
+  request.onsuccess=()=>{db.close();resolve(request.result||null);};
+  request.onerror=()=>{db.close();reject(request.error);};
+ });
+}
+
+function prepareBible(obj){
+ if(!obj||!Array.isArray(obj.antigoTestamento)||!Array.isArray(obj.novoTestamento)){
+  throw new Error('O arquivo não tem a estrutura esperada de Antigo e Novo Testamento.');
+ }
+
+ const all=[...obj.antigoTestamento,...obj.novoTestamento];
+ const map={};
+
+ all.forEach(book=>{
+  if(book&&book.nome&&Array.isArray(book.capitulos))map[normalizeName(book.nome)]=book;
+ });
+
+ const matchedBooks={};
+ const missing=[];
+
+ books.forEach(([name])=>{
+  const found=aliasesFor(name).map(normalizeName).map(n=>map[n]).find(Boolean);
+  if(found)matchedBooks[name]=found;
+  else missing.push(name);
+ });
+
+ if(missing.length)throw new Error(`Não consegui identificar ${missing.length} livro(s): ${missing.join(', ')}. O arquivo não foi salvo.`);
+
+ bibleBooks=matchedBooks;
+ return all;
+}
+
+async function importBible(){
+ const file=$('bibleFile').files[0];
+ if(!file){
+  $('importStatus').textContent='Escolha primeiro o arquivo bibliaAveMaria.json.';
+  return;
+ }
+
+ $('importStatus').textContent='Lendo e conferindo o arquivo...';
+
+ try{
+  const obj=JSON.parse(await file.text());
+  prepareBible(obj);
+  await saveBibleToDB(obj);
+  bibleData=obj;
+  $('importStatus').textContent='Bíblia carregada e salva neste navegador. Nas próximas aberturas, ela será recuperada automaticamente.';
+  $('bibleStatus').textContent='Bíblia Ave-Maria pronta para leitura.';
+  renderBibleChapter();
+ }catch(error){
+  bibleBooks={};
+  $('importStatus').textContent='Não foi possível carregar: '+error.message;
+ }
+}
+
+async function restoreBible(){
+ try{
+  const saved=await readBibleFromDB();
+  if(saved){
+   prepareBible(saved);
+   bibleData=saved;
+   $('importStatus').textContent='Bíblia Ave-Maria recuperada do armazenamento deste navegador.';
+   $('bibleStatus').textContent='Bíblia Ave-Maria pronta para leitura.';
+   renderBibleChapter();
+  }
+ }catch(error){
+  $('importStatus').textContent='Ainda não há uma Bíblia salva. Selecione o arquivo JSON para carregar.';
+ }
+}
+
+function getVerseId(number){
+ return `${state.book}|${state.chapter}|${number}`;
+}
+
+function getHighlights(id){
+ const value=marks[id];
+
+ // Mantém compatibilidade com as marcações antigas.
+ if(typeof value==='string'){
+  if(value==='rose')return [{start:0,end:0,color:'rose',legacy:true}];
+  if(value==='gold')return [{start:0,end:0,color:'blue',legacy:true}];
+  if(value==='sage')return [{start:0,end:0,color:'green',legacy:true}];
+  return [];
+ }
+
+ return Array.isArray(value)?value:[];
+}
+
+function renderVerseText(text,id){
+ const highlights=getHighlights(id);
+ const valid=highlights
+  .filter(h=>!h.legacy&&Number.isInteger(h.start)&&Number.isInteger(h.end)&&h.start>=0&&h.end>h.start&&h.end<=text.length)
+  .sort((a,b)=>a.start-b.start);
+
+ if(!valid.length)return escapeHtml(text);
+
+ let result='';
+ let position=0;
+
+ valid.forEach(h=>{
+  if(h.start<position)return;
+  result+=escapeHtml(text.slice(position,h.start));
+  result+=`<span class="verse-highlight-${h.color}">${escapeHtml(text.slice(h.start,h.end))}</span>`;
+  position=h.end;
+ });
+
+ result+=escapeHtml(text.slice(position));
+ return result;
+}
+
+function renderBibleChapter(){
+ $('readingTitle').textContent=state.book+' '+state.chapter;
+
+ const book=bibleBooks[state.book];
+ const chapter=book?.capitulos?.find(item=>Number(item.capitulo)===state.chapter);
+
+ if(!chapter||!Array.isArray(chapter.versiculos)){
+  $('verseList').innerHTML='';
+  $('bibleStatus').textContent=bibleData?'Não encontrei este capítulo no arquivo. Confira o livro selecionado.':'Carregue o arquivo bibliaAveMaria.json para começar a leitura.';
+  return;
+ }
+
+ $('bibleStatus').textContent=`${chapter.versiculos.length} versículos`;
+
+ $('verseList').innerHTML=chapter.versiculos.map(verse=>{
+  const id=getVerseId(verse.versiculo);
+  const oldMark=marks[id];
+  const legacyClass=typeof oldMark==='string'&&oldMark?`legacy-${oldMark}`:'';
+
+  return `
+   <article class="verse ${legacyClass}" id="verse-${verse.versiculo}">
+    <span class="verse-number">${verse.versiculo}</span>
+    <div class="verse-text" data-verse-id="${escapeHtml(id)}">${renderVerseText(String(verse.texto),id)}</div>
+   </article>
+  `;
+ }).join('');
+
+ selectedRange=null;
+ $('selectionTools').classList.remove('visible');
+}
+
+function getSelectedVerseRange(){
+ const selection=window.getSelection();
+ if(!selection||selection.isCollapsed||selection.rangeCount===0)return null;
+
+ const range=selection.getRangeAt(0);
+ const startNode=range.startContainer;
+ const endNode=range.endContainer;
+
+ const startElement=startNode.nodeType===1?startNode:startNode.parentElement;
+ const endElement=endNode.nodeType===1?endNode:endNode.parentElement;
+
+ const startVerse=startElement?.closest('.verse-text');
+ const endVerse=endElement?.closest('.verse-text');
+
+ // A seleção precisa ficar dentro de um único versículo.
+ if(!startVerse||!endVerse||startVerse!==endVerse)return null;
+
+ const beforeStart=range.cloneRange();
+ beforeStart.selectNodeContents(startVerse);
+ beforeStart.setEnd(range.startContainer,range.startOffset);
+
+ const beforeEnd=range.cloneRange();
+ beforeEnd.selectNodeContents(startVerse);
+ beforeEnd.setEnd(range.endContainer,range.endOffset);
+
+ const start=beforeStart.toString().length;
+ const end=beforeEnd.toString().length;
+
+ if(end<=start)return null;
+
+ return {
+  verseId:startVerse.dataset.verseId,
+  start,
+  end
+ };
+}
+
+function preserveSelection(event){
+ // Impede que o clique no botão apague a seleção feita no texto.
+ event.preventDefault();
+}
+
+document.addEventListener('selectionchange',()=>{
+ const result=getSelectedVerseRange();
+
+ if(result){
+  selectedRange=result;
+  $('selectionTools').classList.add('visible');
+ }else if(!window.getSelection()?.toString()){
+  selectedRange=null;
+  $('selectionTools').classList.remove('visible');
+ }
+});
+
+function applyHighlight(color){
+ if(!selectedRange){
+  alert('Selecione primeiro um trecho de um versículo.');
+  return;
+ }
+
+ const {verseId,start,end}=selectedRange;
+ const existing=getHighlights(verseId).filter(h=>!h.legacy);
+
+ // Permite várias classificações no mesmo versículo.
+ // Só substitui uma marcação quando o trecho selecionado se sobrepõe a ela.
+ const kept=existing.filter(h=>!(start<h.end&&end>h.start));
+ kept.push({start,end,color});
+ kept.sort((a,b)=>a.start-b.start);
+
+ marks[verseId]=kept;
+ localStorage.setItem('mdp_marks',JSON.stringify(marks));
+
+ const selection=window.getSelection();
+ if(selection)selection.removeAllRanges();
+
+ selectedRange=null;
+ $('selectionTools').classList.remove('visible');
+ renderBibleChapter();
+}
+
+function removeHighlight(){
+ if(!selectedRange)return;
+
+ const {verseId,start,end}=selectedRange;
+ const existing=getHighlights(verseId).filter(h=>!h.legacy);
+ const kept=existing.filter(h=>!(start<h.end&&end>h.start));
+
+ if(kept.length)marks[verseId]=kept;
+ else delete marks[verseId];
+
+ localStorage.setItem('mdp_marks',JSON.stringify(marks));
+
+ const selection=window.getSelection();
+ if(selection)selection.removeAllRanges();
+
+ selectedRange=null;
+ $('selectionTools').classList.remove('visible');
+ renderBibleChapter();
+}
+
+function loadNotes(){
+ currentNotes=data[key()]||emptyNotes();
+ ['orders','promises','principles'].forEach(renderEntries);
+ $('godSpeaks').value=currentNotes.godSpeaks||'';
+ $('myAnswer').value=currentNotes.myAnswer||'';
+ $('studyRef').textContent=state.book+' '+state.chapter;
+}
+
+function renderEntries(type){
+ const entries=currentNotes[type]||[];
+
+ $(type).innerHTML=entries.length
+  ?entries.map((value,index)=>`
+   <div class="note-entry">
+    <textarea placeholder="Escreva sua anotação..." oninput="updateEntry('${type}',${index},this.value)">${escapeHtml(value)}</textarea>
+    <div style="text-align:right">
+     <button class="delete" onclick="removeEntry('${type}',${index})">Remover</button>
+    </div>
+   </div>
+  `).join('')
+  :'<div class="empty">Nenhuma anotação adicionada.</div>';
+}
+
+function addEntry(type){
+ if(!Array.isArray(currentNotes[type]))currentNotes[type]=[];
+ currentNotes[type].push('');
+ saveCurrentNotes();
+ renderEntries(type);
+}
+
+function updateEntry(type,index,value){
+ currentNotes[type][index]=value;
+ saveCurrentNotes();
+}
+
+function removeEntry(type,index){
+ currentNotes[type].splice(index,1);
+ saveCurrentNotes();
+ renderEntries(type);
+}
+
+function saveCurrentNotes(){
+ data[key()]=currentNotes;
+ persist();
+}
+
+function escapeHtml(value){
+ return String(value).replace(/[&<>"']/g,char=>({
+  '&':'&amp;',
+  '<':'&lt;',
+  '>':'&gt;',
+  '"':'&quot;',
+  "'":'&#39;'
+ }[char]));
+}
+
+$('godSpeaks').addEventListener('input',()=>{
+ currentNotes.godSpeaks=$('godSpeaks').value;
+ saveCurrentNotes();
+});
+
+$('myAnswer').addEventListener('input',()=>{
+ currentNotes.myAnswer=$('myAnswer').value;
+ saveCurrentNotes();
+});
+
+function init(){
+ const savedBook=books.find(book=>book[0]===state.book);
+ if(!savedBook)state.book='Gênesis';
+
+ const bookInfo=getBook();
+ if(!Number.isInteger(state.chapter)||state.chapter<1||state.chapter>bookInfo[1])state.chapter=1;
+
+ $('book').innerHTML=books.map(book=>
+  `<option value="${escapeHtml(book[0])}">${escapeHtml(book[0])}</option>`
+ ).join('');
+
+ $('book').value=state.book;
+ refreshChapter();
+ updateHome();
+ loadNotes();
+ restoreBible();
+}
+
+init();
+</script>
+</body>
+</html>

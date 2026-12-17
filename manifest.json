@@ -1,0 +1,10 @@
+{
+  "name": "Meu Diário da Palavra",
+  "short_name": "Meu Diário",
+  "description": "Bíblia no meu dia a dia",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f0e6",
+  "theme_color": "#66734f",
+  "icons": []
+}
