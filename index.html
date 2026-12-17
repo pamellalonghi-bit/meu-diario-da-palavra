@@ -418,11 +418,15 @@ function aliasesFor(name){
 
 function openDB(){
  return new Promise((resolve,reject)=>{
-  const request=indexedDB.open(DB_NAME,1);
+  const request=indexedDB.open(DB_NAME);
+
   request.onupgradeneeded=()=>{
    const db=request.result;
-   if(!db.objectStoreNames.contains(DB_STORE))db.createObjectStore(DB_STORE);
+   if(!db.objectStoreNames.contains(DB_STORE)){
+    db.createObjectStore(DB_STORE);
+   }
   };
+
   request.onsuccess=()=>resolve(request.result);
   request.onerror=()=>reject(request.error);
  });
@@ -500,15 +504,20 @@ async function importBible(){
 async function restoreBible(){
  try{
   const saved=await readBibleFromDB();
+
   if(saved){
    prepareBible(saved);
    bibleData=saved;
    $('importStatus').textContent='Bíblia Ave-Maria recuperada do armazenamento deste navegador.';
    $('bibleStatus').textContent='Bíblia Ave-Maria pronta para leitura.';
    renderBibleChapter();
+  }else{
+   $('importStatus').textContent='Nenhuma Bíblia encontrada no armazenamento deste navegador.';
   }
+
  }catch(error){
-  $('importStatus').textContent='Ainda não há uma Bíblia salva. Selecione o arquivo JSON para carregar.';
+  console.error('Erro ao recuperar a Bíblia:',error);
+  $('importStatus').textContent='Erro ao recuperar a Bíblia: '+error.message;
  }
 }
 
