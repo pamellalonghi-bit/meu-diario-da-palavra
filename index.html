@@ -206,10 +206,16 @@ h1{font-size:25px;color:var(--olive-dark);margin:6px 0 3px;font-weight:normal}
    <label class="label" for="journalPassage">Passagem bíblica do dia</label>
    <textarea id="journalPassage" class="field" rows="2" placeholder="Ex.: Lucas 12, 35-46; Salmo 23..."></textarea>
    <div class="section">
-    <details class="journal-details">
-     <summary>Ordens, Promessas e Princípios Eternos (opcional)</summary>
-     <textarea id="journalPrinciples" class="field" rows="5" placeholder="Registre aqui as ordens, promessas e princípios eternos que encontrou na leitura..."></textarea>
-    </details>
+    <label class="label" for="journalOrder">Ordem</label>
+    <textarea id="journalOrder" class="field" rows="3" placeholder="Registre a ordem de Deus que encontrou na leitura..."></textarea>
+   </div>
+   <div class="section">
+    <label class="label" for="journalPromise">Promessa</label>
+    <textarea id="journalPromise" class="field" rows="3" placeholder="Registre a promessa de Deus que encontrou na leitura..."></textarea>
+   </div>
+   <div class="section">
+    <label class="label" for="journalPrinciple">Princípio eterno</label>
+    <textarea id="journalPrinciple" class="field" rows="3" placeholder="Registre o princípio eterno que encontrou na leitura..."></textarea>
    </div>
    <div class="section">
     <label class="label" for="journalMessage">Qual a mensagem de Deus pra mim hoje?</label>
@@ -700,7 +706,7 @@ function formatJournalDate(key){
 }
 
 function emptyDailyEntry(){
- return {passage:'',principles:'',message:'',practice:''};
+ return {passage:'',order:'',promise:'',principle:'',message:'',practice:''};
 }
 
 function currentDailyEntry(){
@@ -710,8 +716,11 @@ function currentDailyEntry(){
 function loadNotes(){
  selectedJournalDate=selectedJournalDate||localDateKey(new Date());
  const entry=currentDailyEntry();
+ // Compatibilidade: o antigo campo único é preservado no campo Princípio eterno.
  $('journalPassage').value=entry.passage||'';
- $('journalPrinciples').value=entry.principles||'';
+ $('journalOrder').value=entry.order||'';
+ $('journalPromise').value=entry.promise||'';
+ $('journalPrinciple').value=entry.principle||entry.principles||'';
  $('journalMessage').value=entry.message||'';
  $('journalPractice').value=entry.practice||'';
  $('journalDateTitle').textContent=formatJournalDate(selectedJournalDate);
@@ -722,7 +731,9 @@ function loadNotes(){
 function saveDailyJournal(){
  const entry={
   passage:$('journalPassage').value,
-  principles:$('journalPrinciples').value,
+  order:$('journalOrder').value,
+  promise:$('journalPromise').value,
+  principle:$('journalPrinciple').value,
   message:$('journalMessage').value,
   practice:$('journalPractice').value
  };
@@ -783,7 +794,7 @@ function renderCalendar(){
  $('journalCalendar').innerHTML=html;
 }
 
-['journalPassage','journalPrinciples','journalMessage','journalPractice'].forEach(id=>{
+['journalPassage','journalOrder','journalPromise','journalPrinciple','journalMessage','journalPractice'].forEach(id=>{
  $(id).addEventListener('input',saveDailyJournal);
 });
 function renderEntries(type){
