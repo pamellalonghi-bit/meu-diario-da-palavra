@@ -80,7 +80,24 @@ h1{font-size:25px;color:var(--olive-dark);margin:6px 0 3px;font-weight:normal}
 .color-choice{border:1px solid var(--line);background:white;border-radius:10px;padding:9px 11px;font:12px Arial,sans-serif;color:var(--ink)}
 .color-choice:active{transform:scale(.97)}
 .status-line{margin-top:9px;font:12px Arial,sans-serif;color:var(--olive-dark);line-height:1.5}
+
+.daily-calendar{margin-top:14px}
+.calendar-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:12px 0}
+.calendar-month{font:15px Arial,sans-serif;color:var(--olive-dark);text-transform:capitalize}
+.calendar-weekdays,.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}
+.calendar-weekdays span{font:11px Arial,sans-serif;color:var(--muted);padding:7px 0}
+.calendar-day{position:relative;min-height:39px;border:1px solid transparent;border-radius:10px;background:#f7f5ed;color:var(--ink);font:13px Arial,sans-serif}
+.calendar-day.selected{background:var(--olive);color:#fff}
+.calendar-day.today:not(.selected){border-color:var(--olive)}
+.calendar-day.has-entry::after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:#c58d79;bottom:4px;left:calc(50% - 2.5px)}
+.calendar-day.selected.has-entry::after{background:#fff}
+.calendar-day:disabled{visibility:hidden}
+.journal-date{font-size:18px;color:var(--olive-dark);font-weight:normal;margin:5px 0 14px;text-transform:capitalize}
+.journal-details{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}
+.journal-details summary{font:14px Arial,sans-serif;color:var(--olive-dark);cursor:pointer}
+.journal-details textarea{margin-top:12px}
 @media(min-width:650px){.content{padding:0 24px}.top{padding-top:35px}}
+
 </style>
 </head>
 
@@ -164,34 +181,47 @@ h1{font-size:25px;color:var(--olive-dark);margin:6px 0 3px;font-weight:normal}
 </section>
 
 <section id="study" class="page">
- <div class="panel">
-  <div class="eyebrow">Registro pessoal</div>
-  <div class="h2">Meu estudo</div>
-  <p class="muted" id="studyRef">Gênesis 1</p>
-
-  <div class="section">
-   <div class="spread"><div class="h3">Ordens</div><button class="btn secondary small" onclick="addEntry('orders')">+ Adicionar</button></div>
-   <div id="orders"></div>
+  <div class="panel">
+   <div class="eyebrow">Meu diário espiritual</div>
+   <div class="h2">Meu estudo</div>
+   <p class="muted">Escolha uma data no calendário para escrever ou consultar seu diário daquele dia.</p>
+   <div class="daily-calendar">
+    <div class="calendar-head">
+     <button class="btn secondary small" type="button" onclick="changeJournalMonth(-1)" aria-label="Mês anterior">‹</button>
+     <div class="calendar-month" id="journalMonth"></div>
+     <button class="btn secondary small" type="button" onclick="changeJournalMonth(1)" aria-label="Próximo mês">›</button>
+    </div>
+    <div class="calendar-weekdays" aria-hidden="true">
+     <span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span><span>Dom</span>
+    </div>
+    <div class="calendar-grid" id="journalCalendar"></div>
+    <div class="row" style="justify-content:space-between;margin-top:10px">
+     <span class="smalltext">• Dias com anotações aparecem marcados.</span>
+     <button class="btn secondary small" type="button" onclick="goToToday()">Hoje</button>
+    </div>
+   </div>
+   <div style="height:1px;background:var(--line);margin:18px 0"></div>
+   <div class="eyebrow">Registro do dia escolhido</div>
+   <div class="journal-date" id="journalDateTitle"></div>
+   <label class="label" for="journalPassage">Passagem bíblica do dia</label>
+   <textarea id="journalPassage" class="field" rows="2" placeholder="Ex.: Lucas 12, 35-46; Salmo 23..."></textarea>
+   <div class="section">
+    <details class="journal-details">
+     <summary>Ordens, Promessas e Princípios Eternos (opcional)</summary>
+     <textarea id="journalPrinciples" class="field" rows="5" placeholder="Registre aqui as ordens, promessas e princípios eternos que encontrou na leitura..."></textarea>
+    </details>
+   </div>
+   <div class="section">
+    <label class="label" for="journalMessage">Qual a mensagem de Deus pra mim hoje?</label>
+    <textarea id="journalMessage" class="field" rows="4" placeholder="Escreva a mensagem que Deus lhe falou por meio da Palavra..."></textarea>
+   </div>
+   <div class="section">
+    <label class="label" for="journalPractice">Como posso pôr em prática?</label>
+    <textarea id="journalPractice" class="field" rows="4" placeholder="Registre como você pode viver essa Palavra no seu dia a dia..."></textarea>
+   </div>
+   <div class="smalltext" id="saveStatus">Suas anotações são salvas automaticamente neste aparelho.</div>
   </div>
-  <div class="section">
-   <div class="spread"><div class="h3">Promessas</div><button class="btn secondary small" onclick="addEntry('promises')">+ Adicionar</button></div>
-   <div id="promises"></div>
-  </div>
-  <div class="section">
-   <div class="spread"><div class="h3">Princípios Eternos</div><button class="btn secondary small" onclick="addEntry('principles')">+ Adicionar</button></div>
-   <div id="principles"></div>
-  </div>
-  <div class="section">
-   <div class="h3">O que Deus me fala</div>
-   <textarea id="godSpeaks" class="field" rows="4" placeholder="Escreva sua reflexão..."></textarea>
-  </div>
-  <div class="section">
-   <div class="h3">Qual a minha resposta</div>
-   <textarea id="myAnswer" class="field" rows="4" placeholder="Registre sua resposta..."></textarea>
-  </div>
-  <div class="smalltext" id="saveStatus">Salvamento automático neste aparelho.</div>
- </div>
-</section>
+ </section>
 
 <section id="method" class="page">
  <div class="panel">
@@ -648,14 +678,114 @@ function removeHighlight(){
  renderBibleChapter();
 }
 
-function loadNotes(){
- currentNotes=data[key()]||emptyNotes();
- ['orders','promises','principles'].forEach(renderEntries);
- $('godSpeaks').value=currentNotes.godSpeaks||'';
- $('myAnswer').value=currentNotes.myAnswer||'';
- $('studyRef').textContent=state.book+' '+state.chapter;
+// Diário espiritual organizado por data, separado dos dados antigos da Bíblia.
+const JOURNAL_STORAGE_KEY='mdp_daily_journal';
+let dailyJournal=readStorage(JOURNAL_STORAGE_KEY,{});
+let selectedJournalDate=localDateKey(new Date());
+let journalVisibleMonth=new Date();
+
+function localDateKey(date){
+ return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
 }
 
+function dateFromKey(key){
+ const [year,month,day]=key.split('-').map(Number);
+ return new Date(year,month-1,day);
+}
+
+function formatJournalDate(key){
+ return dateFromKey(key).toLocaleDateString('pt-BR',{
+  weekday:'long',day:'2-digit',month:'long',year:'numeric'
+ });
+}
+
+function emptyDailyEntry(){
+ return {passage:'',principles:'',message:'',practice:''};
+}
+
+function currentDailyEntry(){
+ return dailyJournal[selectedJournalDate]||emptyDailyEntry();
+}
+
+function loadNotes(){
+ selectedJournalDate=selectedJournalDate||localDateKey(new Date());
+ const entry=currentDailyEntry();
+ $('journalPassage').value=entry.passage||'';
+ $('journalPrinciples').value=entry.principles||'';
+ $('journalMessage').value=entry.message||'';
+ $('journalPractice').value=entry.practice||'';
+ $('journalDateTitle').textContent=formatJournalDate(selectedJournalDate);
+ $('saveStatus').textContent='Suas anotações são salvas automaticamente neste aparelho.';
+ renderCalendar();
+}
+
+function saveDailyJournal(){
+ const entry={
+  passage:$('journalPassage').value,
+  principles:$('journalPrinciples').value,
+  message:$('journalMessage').value,
+  practice:$('journalPractice').value
+ };
+ if(Object.values(entry).some(value=>value.trim())){
+  dailyJournal[selectedJournalDate]=entry;
+ }else{
+  delete dailyJournal[selectedJournalDate];
+ }
+ try{
+  localStorage.setItem(JOURNAL_STORAGE_KEY,JSON.stringify(dailyJournal));
+  $('saveStatus').textContent='Salvo automaticamente neste aparelho.';
+  renderCalendar();
+ }catch(error){
+  $('saveStatus').textContent='Não foi possível salvar. O armazenamento deste aparelho pode estar cheio.';
+ }
+}
+
+function selectJournalDate(dateKey){
+ selectedJournalDate=dateKey;
+ const chosen=dateFromKey(dateKey);
+ journalVisibleMonth=new Date(chosen.getFullYear(),chosen.getMonth(),1);
+ loadNotes();
+}
+
+function changeJournalMonth(amount){
+ journalVisibleMonth=new Date(
+  journalVisibleMonth.getFullYear(),
+  journalVisibleMonth.getMonth()+amount,
+  1
+ );
+ renderCalendar();
+}
+
+function goToToday(){
+ const today=new Date();
+ selectedJournalDate=localDateKey(today);
+ journalVisibleMonth=new Date(today.getFullYear(),today.getMonth(),1);
+ loadNotes();
+}
+
+function renderCalendar(){
+ const year=journalVisibleMonth.getFullYear();
+ const month=journalVisibleMonth.getMonth();
+ $('journalMonth').textContent=journalVisibleMonth.toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
+ const firstDay=new Date(year,month,1);
+ const offset=(firstDay.getDay()+6)%7;
+ const daysInMonth=new Date(year,month+1,0).getDate();
+ const todayKey=localDateKey(new Date());
+ let html='';
+ for(let i=0;i<offset;i++)html+='<button class="calendar-day" type="button" disabled aria-hidden="true"></button>';
+ for(let day=1;day<=daysInMonth;day++){
+  const dateKey=`${year}-${String(month+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+  const entry=dailyJournal[dateKey];
+  const hasEntry=!!entry&&Object.values(entry).some(value=>String(value||'').trim());
+  const classes=['calendar-day',dateKey===selectedJournalDate?'selected':'',dateKey===todayKey?'today':'',hasEntry?'has-entry':''].filter(Boolean).join(' ');
+  html+=`<button class="${classes}" type="button" onclick="selectJournalDate('${dateKey}')" aria-label="${day} de ${journalVisibleMonth.toLocaleDateString('pt-BR',{month:'long'})}${hasEntry?', com anotações':''}" aria-pressed="${dateKey===selectedJournalDate}">${day}</button>`;
+ }
+ $('journalCalendar').innerHTML=html;
+}
+
+['journalPassage','journalPrinciples','journalMessage','journalPractice'].forEach(id=>{
+ $(id).addEventListener('input',saveDailyJournal);
+});
 function renderEntries(type){
  const entries=currentNotes[type]||[];
 
@@ -703,16 +833,6 @@ function escapeHtml(value){
   "'":'&#39;'
  }[char]));
 }
-
-$('godSpeaks').addEventListener('input',()=>{
- currentNotes.godSpeaks=$('godSpeaks').value;
- saveCurrentNotes();
-});
-
-$('myAnswer').addEventListener('input',()=>{
- currentNotes.myAnswer=$('myAnswer').value;
- saveCurrentNotes();
-});
 
 function init(){
  const savedBook=books.find(book=>book[0]===state.book);
